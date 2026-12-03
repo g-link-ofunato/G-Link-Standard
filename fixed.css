@@ -3815,3 +3815,15 @@ body {
 /* Pin information banner: widen 40px while keeping coordinates on one line. */
 #editPanel { width:320px; max-width:calc(100vw - 54px); box-sizing:content-box; }
 #editPanel #pinLatLng { white-space:nowrap; }
+
+/* Command header: read-only MGRS 10m display. */
+#currentInfoPanel .mgrsValueBox {
+  flex: 0 0 160px !important;
+  width: 160px !important;
+  min-width: 160px !important;
+  max-width: 160px !important;
+  padding: 0 6px !important;
+  font-size: 13px !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap !important;
+}
