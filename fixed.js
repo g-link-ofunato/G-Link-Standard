@@ -212,6 +212,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const cursorLatDisplay = document.getElementById("cursorLatDisplay");
   const cursorLngDisplay = document.getElementById("cursorLngDisplay");
   const cursorGridDisplay = document.getElementById("cursorGridDisplay");
+  const cursorMgrsDisplay = document.getElementById("cursorMgrsDisplay");
  
   const gridSearchInput = document.getElementById("gridSearchInput");
   const gridSearchBtn = document.getElementById("gridSearchBtn");
@@ -4104,6 +4105,10 @@ window.addEventListener("DOMContentLoaded", () => {
     setCoordinateDisplayLine(cursorLatDisplay, "緯度", formatCoordinateValue(latlng.lat, "lat"));
     setCoordinateDisplayLine(cursorLngDisplay, "経度", formatCoordinateValue(latlng.lng, "lng"));
     cursorGridDisplay.textContent = getGridNumber(latlng) || "";
+    if (cursorMgrsDisplay) {
+      try { cursorMgrsDisplay.textContent = window.GLinkMGRS10.encode(latlng.lat, latlng.lng); }
+      catch (_) { cursorMgrsDisplay.textContent = ""; }
+    }
   }
  
   function clearCursorInfo() {
@@ -4111,6 +4116,7 @@ window.addEventListener("DOMContentLoaded", () => {
     setCoordinateDisplayLine(cursorLatDisplay, "緯度", "");
     setCoordinateDisplayLine(cursorLngDisplay, "経度", "");
     if (cursorGridDisplay) cursorGridDisplay.textContent = "";
+    if (cursorMgrsDisplay) cursorMgrsDisplay.textContent = "";
   }
  
   const allowedFixedGridSizes = new Set([0, 5, 10, 50, 100, 200, 300, 500, 1000]);
