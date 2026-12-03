@@ -665,6 +665,12 @@ window.addEventListener("DOMContentLoaded", () => {
       if (searchMarker) map.removeLayer(searchMarker);
       searchMarker = L.marker([result.lat, result.lng]).addTo(map);
       searchMarker.bindPopup(`${result.label}<br><small>検索元：${result.source}</small>`).openPopup();
+      const displayedMarker = searchMarker;
+      window.setTimeout(() => {
+        if (searchMarker !== displayedMarker) return;
+        map.removeLayer(displayedMarker);
+        searchMarker = null;
+      }, 5000);
 
       lastSearchResult = `${result.label}（${result.source}）`;
       updateDiagnostic();

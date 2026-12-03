@@ -7206,7 +7206,7 @@ window.addEventListener("DOMContentLoaded", () => {
  
     const marker = L.marker(latlng, { icon: blinkIcon }).addTo(layer);
     if (popupHtml) marker.bindPopup(popupHtml).openPopup();
-    setTimeout(() => layer.clearLayers(), duration || 7000);
+    setTimeout(() => { if (layer.hasLayer(marker)) layer.removeLayer(marker); }, duration || 7000);
     return marker;
   }
  
@@ -7371,7 +7371,7 @@ window.addEventListener("DOMContentLoaded", () => {
         coordSearchLayer,
         "blue",
         `名称・住所検索<br>${escapeHtml(selected.label)}<br>検索元：${escapeHtml(selected.source)}<br>緯度：${formatCoordinateValue(selected.lat, "lat")}<br>経度：${formatCoordinateValue(selected.lng, "lng")}`,
-        7000
+        5000
       );
     } catch (error) {
       console.warn("名称・住所検索に失敗しました。", error);
